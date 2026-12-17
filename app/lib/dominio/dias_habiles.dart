@@ -1,4 +1,5 @@
 /// Días hábiles en Colombia: sin sábados, domingos ni festivos.
+library;
 
 DateTime _soloFecha(DateTime d) => DateTime(d.year, d.month, d.day);
 
