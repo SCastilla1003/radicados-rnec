@@ -5,6 +5,7 @@ import 'package:crypto/crypto.dart';
 import '../datos/base_datos.dart';
 import '../dominio/modelos.dart';
 import '../dominio/radicado.dart';
+import '../dominio/textos.dart';
 import '../dominio/validacion_pdf.dart';
 import '../repositorios/calendario_repo.dart';
 import '../repositorios/consecutivos_repo.dart';
@@ -38,6 +39,14 @@ class DatosRadicacion {
   });
 }
 
+// Largos máximos: iguales a las columnas de la tabla `solicitudes`.
+const largoRemitente = 150;
+const largoCorreo = 150;
+const largoTelefono = 30;
+const largoAsunto = 500;
+const largoAnexos = 255;
+const largoNombreArchivo = 255;
+
 final patronCorreo = RegExp(r'^[^@\s]+@[^@\s]+\.[^@\s]+$');
 
 String? _vacioANulo(String? s) {
@@ -55,6 +64,19 @@ String? validarCorreoOpcional(String? correo) {
 /// Devuelve el primer error de los datos, o `null` si son válidos.
 String? validarDatosRadicacion(DatosRadicacion d) {
   if (d.remitenteNombre.trim().isEmpty) return 'Escriba el nombre del remitente.';
+  final largos = superaLargo(d.remitenteNombre, largoRemitente,
+          'El nombre del remitente no puede superar $largoRemitente caracteres.') ??
+      superaLargo(d.remitenteCorreo, largoCorreo,
+          'El correo no puede superar $largoCorreo caracteres.') ??
+      superaLargo(d.remitenteTelefono, largoTelefono,
+          'El teléfono no puede superar $largoTelefono caracteres.') ??
+      superaLargo(d.asunto, largoAsunto,
+          'El asunto no puede superar $largoAsunto caracteres.') ??
+      superaLargo(d.anexos, largoAnexos,
+          'Los anexos no pueden superar $largoAnexos caracteres.') ??
+      superaLargo(d.nombreArchivoPdf, largoNombreArchivo,
+          'El nombre del archivo no puede superar $largoNombreArchivo caracteres.');
+  if (largos != null) return largos;
   final errorCorreo = validarCorreoOpcional(d.remitenteCorreo);
   if (errorCorreo != null) return errorCorreo;
   if (d.asunto.trim().isEmpty) return 'Escriba el asunto.';

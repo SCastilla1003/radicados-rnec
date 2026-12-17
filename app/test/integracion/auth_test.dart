@@ -41,6 +41,22 @@ void main() {
             'La contraseña no puede superar 72 caracteres.')));
   });
 
+  test('nombre y usuario más largos que su columna dan un mensaje claro', () async {
+    await expectLater(
+        auth.crearAdminInicial(nombre: 'a' * 121, usuario: 'admin', contrasena: 'clave-segura'),
+        throwsA(isA<ErrorValidacion>().having((e) => e.mensaje, 'mensaje',
+            'El nombre no puede superar 120 caracteres.')));
+    await expectLater(
+        auth.crearAdminInicial(nombre: 'S', usuario: 'a' * 41, contrasena: 'clave-segura'),
+        throwsA(isA<ErrorValidacion>().having((e) => e.mensaje, 'mensaje',
+            'El usuario no puede superar 40 caracteres.')));
+  });
+
+  test('un usuario larguísimo al iniciar sesión no rompe el registro', () async {
+    await crearAdmin();
+    expect(await entrar('x' * 600, 'lo-que-sea'), isA<LoginFallido>());
+  });
+
   test('guarda la contraseña con hash bcrypt', () async {
     await crearAdmin();
     final f = await bd.consultar('SELECT hash_contrasena FROM usuarios');

@@ -18,19 +18,21 @@ DatosRadicacion datos({
   int tipo = 1,
   int plazo = 15,
   int? folios = 2,
+  String telefono = '3001234567',
+  String? anexos,
   String nombrePdf = 'solicitud.pdf',
   Uint8List? pdf,
 }) =>
     DatosRadicacion(
       remitenteNombre: remitente,
       remitenteCorreo: correo,
-      remitenteTelefono: '3001234567',
+      remitenteTelefono: telefono,
       medioIngreso: MedioIngreso.fisico,
       tipoSolicitudId: tipo,
       asunto: asunto,
       plazoDiasHabiles: plazo,
       folios: folios,
-      anexos: 'Copia de cédula',
+      anexos: anexos ?? 'Copia de cédula',
       nombreArchivoPdf: nombrePdf,
       bytesPdf: pdf ?? pdfPrueba(),
     );
@@ -143,6 +145,26 @@ void main() {
           errorValidacion('El plazo debe estar entre 1 y 90 días hábiles.'));
       await expectLater(servicio.radicar(datos(plazo: 91), ana),
           errorValidacion('El plazo debe estar entre 1 y 90 días hábiles.'));
+    });
+    test('textos más largos que su columna dan un mensaje claro', () async {
+      await expectLater(servicio.radicar(datos(remitente: 'a' * 151), ana),
+          errorValidacion('El nombre del remitente no puede superar 150 caracteres.'));
+      await expectLater(
+          servicio.radicar(datos(correo: '${'a' * 140}@example.com'), ana),
+          errorValidacion('El correo no puede superar 150 caracteres.'));
+      await expectLater(servicio.radicar(datos(telefono: '1' * 31), ana),
+          errorValidacion('El teléfono no puede superar 30 caracteres.'));
+      await expectLater(servicio.radicar(datos(asunto: 'a' * 501), ana),
+          errorValidacion('El asunto no puede superar 500 caracteres.'));
+      await expectLater(servicio.radicar(datos(anexos: 'a' * 256), ana),
+          errorValidacion('Los anexos no pueden superar 255 caracteres.'));
+      await expectLater(
+          servicio.radicar(datos(nombrePdf: '${'a' * 252}.pdf'), ana),
+          errorValidacion('El nombre del archivo no puede superar 255 caracteres.'));
+      // En el límite exacto sí radica (ñ y tildes cuentan como 1).
+      final s = await servicio.radicar(
+          datos(remitente: 'ñ' * 150, telefono: '1' * 30, asunto: 'é' * 500), ana);
+      expect(s.remitenteNombre, 'ñ' * 150);
     });
     test('folios', () async {
       await expectLater(servicio.radicar(datos(folios: 0), ana),

@@ -199,8 +199,10 @@ class _RadicarPantallaState extends State<RadicarPantalla> {
                         TextFormField(
                           controller: _nombre,
                           autofocus: true,
+                          maxLength: largoRemitente,
                           decoration: const InputDecoration(
-                              labelText: 'Nombre del remitente *'),
+                              labelText: 'Nombre del remitente *',
+                              counterText: ''),
                           validator: (v) =>
                               obligatorio(v, 'Escriba el nombre del remitente.'),
                         ),
@@ -208,14 +210,18 @@ class _RadicarPantallaState extends State<RadicarPantalla> {
                         fila([
                           TextFormField(
                             controller: _correo,
+                            maxLength: largoCorreo,
                             decoration: const InputDecoration(
                                 labelText: 'Correo',
+                                counterText: '',
                                 helperText: 'Para enviarle el acuse y la respuesta'),
                             validator: validarCorreoOpcional,
                           ),
                           TextFormField(
                             controller: _telefono,
-                            decoration: const InputDecoration(labelText: 'Teléfono'),
+                            maxLength: largoTelefono,
+                            decoration: const InputDecoration(
+                                labelText: 'Teléfono', counterText: ''),
                           ),
                         ]),
                       ]),
@@ -263,7 +269,7 @@ class _RadicarPantallaState extends State<RadicarPantalla> {
                         TextFormField(
                           controller: _asunto,
                           maxLines: 2,
-                          maxLength: 500,
+                          maxLength: largoAsunto,
                           decoration: const InputDecoration(labelText: 'Asunto *'),
                           validator: (v) => obligatorio(v, 'Escriba el asunto.'),
                         ),
@@ -306,8 +312,11 @@ class _RadicarPantallaState extends State<RadicarPantalla> {
                           ),
                           TextFormField(
                             controller: _anexos,
+                            maxLength: largoAnexos,
                             decoration: const InputDecoration(
-                                labelText: 'Anexos', helperText: 'Descripción breve'),
+                                labelText: 'Anexos',
+                                helperText: 'Descripción breve',
+                                counterText: ''),
                           ),
                         ]),
                       ]),

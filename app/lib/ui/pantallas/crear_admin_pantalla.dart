@@ -70,13 +70,17 @@ class _CrearAdminPantallaState extends State<CrearAdminPantalla> {
             TextFormField(
               controller: _nombre,
               autofocus: true,
-              decoration: const InputDecoration(labelText: 'Nombre completo'),
+              maxLength: 120,
+              decoration: const InputDecoration(
+                  labelText: 'Nombre completo', counterText: ''),
               validator: (v) => requerido(v, 'Escriba el nombre.'),
             ),
             const SizedBox(height: 12),
             TextFormField(
               controller: _usuario,
-              decoration: const InputDecoration(labelText: 'Usuario'),
+              maxLength: 40,
+              decoration:
+                  const InputDecoration(labelText: 'Usuario', counterText: ''),
               validator: (v) => requerido(v, 'Escriba el usuario.'),
             ),
             const SizedBox(height: 12),

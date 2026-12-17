@@ -2,6 +2,7 @@ import 'package:bcrypt/bcrypt.dart';
 
 import '../datos/base_datos.dart';
 import '../dominio/modelos.dart';
+import '../dominio/textos.dart';
 import '../repositorios/actividad_repo.dart';
 import '../repositorios/usuarios_repo.dart';
 
@@ -48,6 +49,9 @@ class AuthServicio {
     final u = usuario.trim();
     if (n.isEmpty) throw const ErrorValidacion('Escriba el nombre.');
     if (u.isEmpty) throw const ErrorValidacion('Escriba el usuario.');
+    final largo = superaLargo(n, 120, 'El nombre no puede superar 120 caracteres.') ??
+        superaLargo(u, 40, 'El usuario no puede superar 40 caracteres.');
+    if (largo != null) throw ErrorValidacion(largo);
     final error = validarContrasenaNueva(contrasena);
     if (error != null) throw ErrorValidacion(error);
     final hash = hashear(contrasena);
