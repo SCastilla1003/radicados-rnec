@@ -1,3 +1,6 @@
+import 'dart:typed_data';
+import 'package:correspondencia/dominio/modelos.dart';
+import 'package:correspondencia/repositorios/usuarios_repo.dart';
 import 'package:correspondencia/datos/migraciones.dart';
 import 'package:correspondencia/datos/base_datos.dart';
 import 'package:correspondencia/datos/conexion.dart';
@@ -26,3 +29,16 @@ Future<BaseDatos> bdDePruebaMigrada() async {
   await aplicarMigraciones(bd);
   return bd;
 }
+
+/// Crea un usuario Secretario de prueba.
+Future<Usuario> crearSecretarioPrueba(BaseDatos bd,
+    {String usuario = 'ana', String nombre = 'Ana Gómez'}) async {
+  final id = await UsuariosRepo(bd).insertar(
+      nombre: nombre, usuario: usuario, hashContrasena: 'x', rol: Rol.secretario);
+  return Usuario(
+      id: id, nombre: nombre, usuario: usuario, rol: Rol.secretario, activo: true);
+}
+
+/// Bytes de un PDF mínimo válido para pruebas.
+Uint8List pdfPrueba([String texto = 'prueba']) =>
+    Uint8List.fromList('%PDF-1.7\n% $texto\n%%EOF\n'.codeUnits);
