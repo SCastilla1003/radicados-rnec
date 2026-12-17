@@ -26,7 +26,10 @@ class SemaforoEtiqueta extends StatelessWidget {
       children: [
         punto,
         const SizedBox(width: 8),
-        Text(color.etiqueta),
+        Flexible(
+          child: Text(color.etiqueta,
+              maxLines: 1, overflow: TextOverflow.ellipsis),
+        ),
       ],
     );
   }
