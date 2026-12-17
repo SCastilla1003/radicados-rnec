@@ -1,3 +1,4 @@
+import 'package:correspondencia/datos/migraciones.dart';
 import 'package:correspondencia/datos/base_datos.dart';
 import 'package:correspondencia/datos/conexion.dart';
 
@@ -17,4 +18,11 @@ Future<BaseDatos> abrirBdLimpia() async {
     await admin.cerrar();
   }
   return BaseDatos.abrir(config);
+}
+
+/// Base de prueba vacía con todas las migraciones aplicadas.
+Future<BaseDatos> bdDePruebaMigrada() async {
+  final bd = await abrirBdLimpia();
+  await aplicarMigraciones(bd);
+  return bd;
 }
