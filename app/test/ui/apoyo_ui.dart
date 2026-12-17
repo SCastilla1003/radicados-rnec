@@ -8,9 +8,17 @@ import 'package:provider/provider.dart';
 import '../integracion/apoyo_bd.dart';
 
 /// Servicios reales sobre la base de prueba (se crea limpia).
+///
+/// Abre de una vez todas las conexiones del pool fuera del reloj simulado de
+/// las pruebas: una conexión nueva abierta bajo ese reloj se queda esperando.
 Future<Servicios> serviciosDePrueba(WidgetTester t) async =>
-    (await t.runAsync(() async =>
-        Servicios(await bdDePruebaMigrada(), equipo: 'PC-PRUEBA')))!;
+    (await t.runAsync(() async {
+      final bd = await bdDePruebaMigrada();
+      await Future.wait([
+        for (var i = 0; i < 5; i++) bd.consultar('SELECT SLEEP(0.05)'),
+      ]);
+      return Servicios(bd, equipo: 'PC-PRUEBA');
+    }))!;
 
 /// Monta [pantalla] con los providers y el tema del programa.
 Future<void> montar(WidgetTester t, Servicios s, Sesion sesion, Widget pantalla) async {
