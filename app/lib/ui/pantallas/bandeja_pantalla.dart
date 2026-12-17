@@ -422,6 +422,7 @@ class _DialogoFiltrosState extends State<_DialogoFiltros> {
             ),
             const SizedBox(height: 16),
             DropdownButtonFormField<int?>(
+              isExpanded: true,
               initialValue: _tipoId,
               decoration: const InputDecoration(labelText: 'Tipo de solicitud'),
               items: [
